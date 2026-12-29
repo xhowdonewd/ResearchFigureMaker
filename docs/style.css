@@ -14,6 +14,8 @@ svg{flex:none;vertical-align:middle}
 header,nav,.toolbar,.status,.actions,.brand,.group,main,h3,#notice{display:flex;align-items:center}
 header{justify-content:space-between;padding:0 24px;height:68px;border-bottom:1px solid var(--line);flex:none}
 .brand{gap:10px}.brand b{font-size:19px;letter-spacing:-.6px}.brand span{font-size:13px;color:var(--muted);padding-left:13px;border-left:1px solid var(--line);margin-left:3px}
+.github-star{display:inline-flex;align-items:center;gap:5px;flex:none;margin:0 auto 0 20px;padding:6px 11px;min-height:36px;border:1px solid #e7d6aa;border-radius:8px;background:#fffaf0;color:#61420b;font-weight:600;text-decoration:none}
+.github-star:hover,.github-star:focus-visible{background:#fff1c7;border-color:#c99c36}
 .actions,.toolbar{gap:8px}#new,#open,#help,.group button{border-color:transparent;background:transparent}
 #help{padding:7px;color:var(--muted)}
 main{flex:1;align-items:stretch;min-height:0}
@@ -60,7 +62,9 @@ dialog::backdrop{background:#132f4266}h2{margin:0 0 16px;font-size:19px}
 #notice button{font-size:12px;min-height:32px}
 #toast{position:fixed;bottom:48px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;background:#20383d;color:white;border-radius:10px;padding:10px 18px;box-shadow:0 8px 28px #0002;pointer-events:none;z-index:4}
 [hidden]{display:none!important}
-@media(max-width:940px){.brand span{display:none}aside{width:280px}header{padding:0 14px}.toolbar{padding:0 10px}.status{gap:8px;padding:0 10px}.actions{gap:4px}}
+@media(max-width:1000px){.brand span{display:none}}
+@media(max-width:940px){aside{width:280px}header{padding:0 14px}.toolbar{padding:0 10px}.status{gap:8px;padding:0 10px}.actions{gap:4px}}
+@media(max-width:820px){.github-star{margin-left:9px;font-size:13px;padding:6px 8px;gap:4px}.github-star span{display:none}}
 @media(max-width:760px){
 header{height:54px;padding:0 9px}.brand svg{width:29px;height:29px}.brand b,.actions span,#local{display:none}
 .actions{gap:2px}.actions button{font-size:13px;padding:6px 8px}#help{padding:4px}
@@ -72,6 +76,7 @@ nav{height:44px}#settings{padding:14px 16px calc(24px + env(safe-area-inset-bott
 input,select{font-size:16px;height:40px}.pair button,.styles button{min-height:40px}
 #notice{font-size:12px;padding:4px 8px;gap:3px}#notice button{padding:2px 5px}
 }
-@media(max-width:360px){.actions button svg{display:none}#help svg{display:block}.group button{padding:5px}#fit{min-width:48px}}
+@media(max-width:459px){.actions button svg{display:none}#help svg{display:block}}
+@media(max-width:360px){.actions button{padding:6px 5px}.group button{padding:5px}#fit{min-width:48px}}
 @media(max-height:470px) and (orientation:landscape){main{flex-direction:row}aside{height:auto;width:266px}header{height:44px}.status{display:none}}
 
