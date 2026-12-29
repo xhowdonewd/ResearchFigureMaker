@@ -90,6 +90,26 @@
 </div>
 </aside>
 </main>
+<dialog id="starPrompt" aria-labelledby="starTitle" aria-describedby="starInfo">
+  <form method="dialog">
+    <button class="star-close" aria-label="关闭提示" title="关闭">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <svg class="star-badge" width="52" height="52" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="24" fill="#fff5d7"/>
+      <path d="m24 10 4.3 9 9.7 1.4-7 7 1.5 9.6L24 32.3 15.5 37l1.5-9.6-7-7 9.7-1.4z" fill="#ffda65" stroke="#a3680b" stroke-width="1.7" stroke-linejoin="round"/>
+    </svg>
+    <h2 id="starTitle">欢迎使用 Figure Maker</h2>
+    <p id="starInfo">如果这个工具对你有帮助，欢迎在 GitHub 上给项目点个 Star。<br>不点也可以使用全部功能。</p>
+    <div class="star-actions">
+      <button id="starSkip" autofocus>直接使用</button>
+      <a id="starVisit" href="https://github.com/xhowdonewd/ResearchFigureMaker" target="_blank" rel="noopener noreferrer" aria-label="去 GitHub 点 Star（新标签页）">
+        去 GitHub 点 Star
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+      </a>
+    </div>
+  </form>
+</dialog>
 <dialog id="output"><form method="dialog"><h2>导出图片</h2>
 <label>格式<select id="format"><option value="png">PNG · 无损</option><option value="jpeg">JPEG · 95%</option></select></label>
 <label>导出倍率<select id="scale"><option>0.5</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></label>

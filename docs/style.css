@@ -57,6 +57,16 @@ fieldset{padding:0;margin:0;border:none;min-width:0}
 p{color:var(--muted);font-size:13px;line-height:1.75;overflow-wrap:anywhere}
 dialog{width:min(400px,94vw);background:white;border:0;box-shadow:0 15px 65px #1b2d3940;border-radius:16px;padding:24px;color:var(--ink)}
 dialog::backdrop{background:#132f4266}h2{margin:0 0 16px;font-size:19px}
+#starPrompt{width:min(420px,calc(100vw - 32px));padding:28px;text-align:center}
+#starPrompt::backdrop{background:#122e3b70;backdrop-filter:blur(3px)}
+.star-close{position:absolute;top:8px;right:8px;width:40px;height:40px;padding:0;border:0;color:var(--muted)}
+#starTitle{margin:14px 0 8px;font-size:21px}
+#starInfo{margin:0 0 22px;font-size:14px;text-wrap:balance}
+.star-actions{display:grid;grid-template-columns:1fr 1.45fr;gap:10px}
+.star-actions>*{min-height:44px}
+#starVisit{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;color:white;background:var(--accent);font-weight:600;text-decoration:none}
+#starVisit:hover{background:#095349}
+@media(max-width:380px){#starPrompt{padding:22px 16px}.star-actions{grid-template-columns:1fr}}
 #resolution{font-size:16px;font-weight:600;color:var(--accent)}
 #notice{background:#fff4db;color:#784e00;padding:6px 12px;gap:7px;font-size:13px;flex-wrap:wrap}
 #notice button{font-size:12px;min-height:32px}

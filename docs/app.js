@@ -588,3 +588,25 @@ function demo(){
 $('demo').onclick=()=>{if(allowsReset())demo()};
 demo();
 
+function showStarPrompt(){
+  const prompt=$('starPrompt');
+  if(!prompt?.showModal)return;
+  const key='ResearchFigureMaker.starPromptSeen';
+  try{
+    if(localStorage.getItem(key))return;
+    localStorage.setItem(key,'1');
+  }catch{
+    // If storage is blocked, skip the invitation instead of showing it on every visit.
+    return;
+  }
+  $('starVisit').addEventListener('click',()=>prompt.close());
+  prompt.addEventListener('click',event=>{
+    if(event.target!==prompt)return;
+    const rect=prompt.getBoundingClientRect();
+    if(event.clientX<rect.left||event.clientX>rect.right||
+       event.clientY<rect.top||event.clientY>rect.bottom)prompt.close();
+  });
+  prompt.showModal();
+}
+showStarPrompt();
+
