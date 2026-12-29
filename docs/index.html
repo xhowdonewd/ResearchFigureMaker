@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#116b61">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>科研图片排版器 · Figure Maker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#116b61"/><path d="M8 8h8v8H8zM20 8h8v8h-8zM8 20h8v8H8z" fill="white"/><circle cx="24" cy="24" r="4.7" fill="#a7edbc"/></svg><b>Figure Maker</b><span>科研图片排版器</span></div>
+<div class="actions">
+<button id="new" data-icon="new">新建</button><button id="open" data-icon="open">打开<span>工程</span></button>
+<button id="save" data-icon="save">保存<span>工程</span></button>
+<button id="export" class="primary" data-icon="download">导出<span>图片</span></button>
+<button id="help" title="使用帮助" aria-label="使用帮助" data-icon="help"></button>
+</div>
+</header>
+<main>
+<section class="workspace">
+<div class="toolbar"><button id="add" data-icon="image">导入图片</button>
+<div class="group"><button id="undo" title="撤销 Ctrl+Z" aria-label="撤销" data-icon="undo"></button><button id="redo" title="重做 Ctrl+Y" aria-label="重做" data-icon="redo"></button></div>
+<div class="group" id="view"><button id="minus" aria-label="缩小" data-icon="minus"></button><button id="fit" title="适应窗口">适应</button><button id="plus" aria-label="放大" data-icon="plus"></button></div>
+</div>
+<div id="notice" hidden><span id="warning"></span><button id="link">匹配图片</button><button id="folder">选择目录</button></div>
+<div id="stage"><div id="paper"><canvas id="canvas" tabindex="0" aria-label="图片排版画布，方向键选择图片"></canvas></div></div>
+<div class="status"><strong id="name"></strong><span id="size"></span><span id="local" data-icon="shield">仅本机处理</span></div>
+</section>
+<aside>
+<nav><button data-tab="layout" data-icon="grid">布局</button><button data-tab="type" data-icon="type">标题</button><button data-tab="photo" data-icon="image">图片</button></nav>
+<div id="settings">
+<section id="layout">
+<h3>网格</h3>
+<div class="pair"><label>行数<input type="number" min="1" max="20" id="rows"></label><label>列数<input type="number" min="1" max="20" id="columns"></label></div>
+<div class="pair"><button id="row" data-icon="plus">下方插行</button><button id="col" data-icon="plus">右侧插列</button></div>
+<div class="pair"><button id="up">上方插行</button><button id="left">左侧插列</button></div>
+<div class="pair"><button id="delrow">删除当前行</button><button id="delcol">删除当前列</button></div>
+<hr><h3>图片尺寸 <small>px</small></h3>
+<div class="pair"><label>宽度<input type="number" data-p="cell_width" min="80" max="1200"></label><label>高度<input type="number" data-p="cell_height" min="60" max="1200"></label></div>
+<label>适配方式<select data-p="fit_mode"><option value="cover">等比填满 · 裁剪</option><option value="contain">等比完整 · 留白</option><option value="stretch">拉伸至统一尺寸</option></select></label>
+<hr><h3>间距与画布 <small>px</small></h3>
+<div class="pair"><label>行间距<input type="number" data-p="vertical_gap" min="0" max="200"></label><label>列间距<input type="number" data-p="horizontal_gap" min="0" max="200"></label></div>
+<div class="pair"><label>上边距<input type="number" data-p="top_margin" min="0" max="600"></label><label>右边距<input type="number" data-p="right_margin" min="0" max="600"></label></div>
+<div class="pair"><label>背景颜色<input type="color" data-p="background_color"></label><label class="tick"><input type="checkbox" data-p="show_cell_outline">显示边框</label></div>
+</section>
+<section id="type" hidden>
+<h3>列标题</h3><div id="cols"></div>
+<div class="pair"><label>标题位置<select data-p="column_label_position"><option value="top">上方</option><option value="bottom">下方</option></select></label><label>标题区高度<input type="number" min="0" max="300" data-p="bottom_label_height"></label></div>
+<div class="styles"><label>字号 (pt)<input type="number" data-p="column_font_size" min="8" max="96"></label><label class="tick"><input type="checkbox" data-p="column_font_bold">加粗</label><label class="tick"><input type="checkbox" data-p="column_font_italic">斜体</label></div>
+<hr><h3>行标题</h3><div id="rowNames"></div>
+<label>标题区宽度<input type="number" data-p="row_label_width" min="0" max="600"></label>
+<div class="styles"><label>字号 (pt)<input type="number" data-p="row_font_size" min="8" max="96"></label><label class="tick"><input type="checkbox" data-p="row_font_bold">加粗</label><label class="tick"><input type="checkbox" data-p="row_font_italic">斜体</label></div>
+<hr><h3>字体</h3>
+<label>英文<input list="fonts" data-p="english_font_family"></label><label>中文<input list="fonts" data-p="chinese_font_family"></label>
+<datalist id="fonts"><option>Times New Roman</option><option>Arial</option><option>Georgia</option><option>Helvetica</option><option>Microsoft YaHei</option><option>PingFang SC</option><option>SimSun</option></datalist>
+<label>文字颜色<input type="color" data-p="text_color"></label>
+</section>
+<section id="photo" hidden>
+<h3 id="where"></h3><p id="source"></p>
+<div class="pair"><button id="replace" data-icon="image">导入 / 替换</button><button id="clear">清空</button></div>
+<div class="styles"><button id="copy">复制</button><button id="cut">剪切</button><button id="paste">粘贴</button></div>
+<fieldset id="imageTools">
+<hr><h3>裁剪 <button id="reset">重置</button></h3>
+<p id="cropHint">切换到「等比填满」后可以缩放和拖动主图。</p>
+<label>主图缩放<input type="range" data-s="zoom" min="1" max="5" step=".01"></label>
+<hr><h3>局部放大</h3>
+<label>应用范围<select id="scope"><option value="cell">当前图片</option><option value="row">整行</option><option value="col">整列</option><option value="all">全部图片</option></select></label>
+<div class="pair"><button id="mark">框选区域</button><button id="unmark">移除放大</button></div>
+<label>放大框位置<select data-s="magnifier_position" class="corners"></select></label>
+<label>放大框宽度<input type="range" data-s="magnifier_size" min=".2" max=".65" step=".01"></label>
+<hr><h3>嵌套子图</h3>
+<div class="pair"><button id="nest">导入子图</button><button id="unnest">移除子图</button></div>
+<label>子图位置<select data-s="nested_position" class="corners"><option value="right">右侧</option><option value="left">左侧</option><option value="top">上方</option><option value="bottom">下方</option></select></label>
+<label>占比<input type="range" data-s="nested_ratio" min=".15" max=".7" step=".01"></label>
+<label>缩放<input type="range" data-s="nested_zoom" min="1" max="10" step=".01"></label>
+<label>横向偏移<input type="range" data-s="nested_offset_x" min="-1" max="1" step=".01"></label>
+<label>纵向偏移<input type="range" data-s="nested_offset_y" min="-1" max="1" step=".01"></label>
+<div class="pair"><label>间距<input type="number" min="0" max="80" data-s="nested_gap"></label><label class="tick"><input type="checkbox" data-s="nested_border">子图边框</label></div>
+</fieldset>
+</section>
+</div>
+</aside>
+</main>
+<dialog id="output"><form method="dialog"><h2>导出图片</h2>
+<label>格式<select id="format"><option value="png">PNG · 无损</option><option value="jpeg">JPEG · 95%</option></select></label>
+<label>导出倍率<select id="scale"><option>0.5</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></label>
+<p id="resolution"></p><p>空白格将保留背景色。大图导出失败时，请调低倍率。</p>
+<div class="pair"><button>取消</button><button type="button" class="primary" id="download">下载图片</button></div></form></dialog>
+<dialog id="guide"><h2>开始排版</h2><p>首次打开为合成示例。点击「新建」清空画布，设置行列后按行导入图片。点击空格选图，也可以把图片拖到指定格。</p>
+<p>点行列标题即可改名。选择「等比填满」后拖动图片调整裁剪，用「图片」面板框选放大区域。触屏可用顶部加减按钮缩放视图。</p>
+<p>支持 Ctrl / ⌘ + C、X、V、Z、Shift + Z、S、O 和 E。方向键切换，Delete 清空。</p>
+<p>保存的 .sfig 包含原图，分享前请核对图片及其元数据。旧工程可用新版桌面端「另存含图工程」，也可以选取原图目录匹配。浏览器不读取本机绝对路径。</p>
+<form method="dialog" class="pair"><button id="demo">载入示例</button><button class="primary">知道了</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" hidden multiple id="files" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif">
+<input type="file" hidden id="project" accept=".sfig,.json,application/json">
+<input type="file" hidden id="dir" webkitdirectory multiple>
+<script src="app.js"></script>
+</body></html>
