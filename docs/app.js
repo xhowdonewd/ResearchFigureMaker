@@ -610,3 +610,19 @@ function showStarPrompt(){
 }
 showStarPrompt();
 
+// Public Web Analytics site tag only. Never run in local files, previews or forks.
+function startPageAnalytics(){
+  const siteTag='d7f64177bc4f45968ce8e428304ffe5f';
+  if(location.origin!=='https://xhowdonewd.github.io' ||
+     !['/ResearchFigureMaker/','/ResearchFigureMaker/index.html'].includes(location.pathname) ||
+     !/^[a-f0-9]{32}$/i.test(siteTag))return;
+  const notice=$('analyticsNotice');
+  if(notice)notice.hidden=false;
+  const beacon=document.createElement('script');
+  beacon.src='https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.type='module';
+  beacon.dataset.cfBeacon=JSON.stringify({token:siteTag,spa:false});
+  document.body.append(beacon);
+}
+startPageAnalytics();
+
